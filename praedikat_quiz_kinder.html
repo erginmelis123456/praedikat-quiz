@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Prädikat-Quiz für Kinder</title>
+<style>
+    body {
+        font-family: Comic Sans MS, Arial, sans-serif;
+        background-color: #fff3cd;
+        text-align: center;
+        padding: 20px;
+    }
+    .quiz-box {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 550px;
+        margin: auto;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    button {
+        display: block;
+        margin: 10px auto;
+        padding: 12px;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 10px;
+        border: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2>🎉 Prädikat-Quiz 🎉</h2>
+    <p id="question"></p>
+    <div id="answers"></div>
+    <p id="result"></p>
+</div>
+
+<script>
+let questions = [
+    {
+        question: "Was macht das Prädikat im Satz?",
+        answers: ["Es sagt, was jemand tut", "Es sagt, wer jemand ist", "Es zeigt den Ort"],
+        correct: 0
+    },
+    {
+        question: "Finde das Prädikat: 'Der Hund bellt.'",
+        answers: ["Der Hund", "bellt", "Hund bellt"],
+        correct: 1
+    },
+    {
+        question: "Finde das Prädikat: 'Lisa malt ein Bild.'",
+        answers: ["Lisa", "ein Bild", "malt"],
+        correct: 2
+    },
+    {
+        question: "Was ist ein Prädikat?",
+        answers: ["Ein Tunwort", "Ein Dingwort", "Ein Wiewort"],
+        correct: 0
+    },
+    {
+        question: "Finde das Prädikat: 'Die Kinder spielen im Park.'",
+        answers: ["Die Kinder", "spielen", "im Park"],
+        correct: 1
+    },
+    {
+        question: "Was gehört zum Prädikat?",
+        answers: ["Das Verb", "Der Ort", "Die Zeit"],
+        correct: 0
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function showQuestion() {
+    let q = questions[currentQuestion];
+    document.getElementById("question").innerText = q.question;
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        let btn = document.createElement("button");
+        btn.innerText = answer;
+        btn.onclick = () => checkAnswer(index);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(index) {
+    let q = questions[currentQuestion];
+    if (index === q.correct) {
+        score++;
+        document.getElementById("result").innerHTML = "✅ Super gemacht!";
+    } else {
+        document.getElementById("result").innerHTML = "❌ Versuch es nochmal!";
+    }
+
+    currentQuestion++;
+    setTimeout(() => {
+        document.getElementById("result").innerHTML = "";
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            document.getElementById("question").innerHTML = "🎉 Fertig! Du hast " + score + " von " + questions.length + " richtig!";
+            document.getElementById("answers").innerHTML = "";
+        }
+    }, 1000);
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
